@@ -21,9 +21,7 @@ const Login = () => {
     try {
       const response = await fetch('http://localhost:5000/api/login', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, role: selectedRole }),
       });
       if (response.ok) {
@@ -31,38 +29,37 @@ const Login = () => {
         localStorage.setItem('token', data.token);
         localStorage.setItem('userRole', data.role);
         localStorage.setItem('userEmail', email);
-        // Redirect based on role
-        if (data.role === 'admin') {
-          navigate('/admin');
-        } else if (data.role === 'doctor') {
-          navigate('/doctor');
-        } else {
-          navigate('/patient');
-        }
+        if (data.role === 'admin') navigate('/admin');
+        else if (data.role === 'doctor') navigate('/doctor');
+        else navigate('/patient');
       } else {
         const errorData = await response.json();
         setError(errorData.error);
       }
-    } catch (error) {
+    } catch (err) {
       setError('An error occurred. Please try again.');
     }
   };
 
   return (
-    <div className="min-h-screen bg-blue-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white rounded-lg shadow-lg overflow-hidden">
-        <div className="bg-blue-600 p-6 text-white">
-          <h2 className="text-2xl font-bold text-center">Login to HealthCare Portal</h2>
-          <p className="text-center text-blue-100 mt-1">Access your account</p>
+    <div className="min-h-screen bg-amber-50 flex items-center justify-center p-4 font-sans">
+      <div className="w-full max-w-md bg-white rounded-xl shadow-lg overflow-hidden">
+        <div className="bg-green-700 p-6 text-white">
+          <h2 className="text-2xl font-bold text-center">Login to Ayurveda Portal</h2>
+          <p className="text-center text-green-100 mt-1">Access your personalized diet & wellness plan</p>
         </div>
+
         <div className="p-6">
-          <div className="flex bg-blue-100 rounded-lg p-1 mb-6">
+          {/* Role Selection */}
+          <div className="flex bg-green-100 rounded-lg p-1 mb-6">
             {roles.map((role) => (
               <button
                 key={role.id}
                 onClick={() => setSelectedRole(role.id)}
-                className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-md transition-colors ${
-                  selectedRole === role.id ? 'bg-blue-600 text-white' : 'text-blue-600'
+                className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-md transition-colors font-medium ${
+                  selectedRole === role.id
+                    ? 'bg-green-700 text-white'
+                    : 'text-green-700 hover:bg-green-200'
                 }`}
               >
                 <role.icon size={16} />
@@ -70,9 +67,11 @@ const Login = () => {
               </button>
             ))}
           </div>
+
+          {/* Login Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="email" className="block text-lg font-medium text-gray-700 mb-1 text-left">
+              <label htmlFor="email" className="block text-lg font-medium text-green-900 mb-1 text-left">
                 Email
               </label>
               <input
@@ -81,12 +80,13 @@ const Login = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-600"
                 required
               />
             </div>
+
             <div>
-              <label htmlFor="password" className="block text-lg font-medium text-gray-700 mb-1 text-left">
+              <label htmlFor="password" className="block text-lg font-medium text-green-900 mb-1 text-left">
                 Password
               </label>
               <div className="relative">
@@ -96,7 +96,7 @@ const Login = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-600"
                   required
                 />
                 <button
@@ -104,29 +104,26 @@ const Login = () => {
                   className="absolute inset-y-0 right-0 pr-3 flex items-center"
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? (
-                    <EyeOff className="h-5 w-5 text-gray-400" />
-                  ) : (
-                    <Eye className="h-5 w-5 text-gray-400" />
-                  )}
+                  {showPassword ? <EyeOff className="h-5 w-5 text-green-400" /> : <Eye className="h-5 w-5 text-green-400" />}
                 </button>
               </div>
             </div>
-            <div>
-              {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
-            </div>
+
+            {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
+
             <button
               type="submit"
-              className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition-colors"
+              className="w-full bg-green-700 text-white py-2 rounded-md hover:bg-green-800 transition-colors font-semibold"
             >
               Login as {roles.find((r) => r.id === selectedRole)?.label}
             </button>
           </form>
         </div>
-        <div className="bg-gray-50 px-6 py-4 text-center">
-          <p className="text-sm text-gray-600">
+
+        <div className="bg-amber-50 px-6 py-4 text-center">
+          <p className="text-sm text-green-900">
             Don't have an account?{' '}
-            <button onClick={() => navigate('/signup')} className="text-blue-600 font-semibold hover:underline">
+            <button onClick={() => navigate('/signup')} className="text-green-700 font-semibold hover:underline">
               Sign up
             </button>
           </p>
